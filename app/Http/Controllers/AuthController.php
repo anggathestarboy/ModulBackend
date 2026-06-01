@@ -73,4 +73,22 @@ class AuthController extends Controller
 
         return response()->json($response, 200);
     }
+
+    public function loginAdmin(Request $request)
+{
+    $credentials = $request->only('username', 'password');
+
+    if (!$token = auth('admin')->attempt($credentials)) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Login gagal'
+        ], 401);
+    }
+
+    return response()->json([
+        'success' => true,
+        'access_token' => $token,
+        'admin' => auth('admin')->user()
+    ]);
+}
 }

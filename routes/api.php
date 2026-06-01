@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use App\Http\Middleware\IsSuperAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,7 +15,11 @@ Route::get('/user', function (Request $request) {
 
 
 Route::post('/auth/login', [AuthController::class, 'login']);
+Route::post('/auth/loginadmin', [AuthController::class, 'loginAdmin']);
 Route::post('/auth/register', [AuthController::class, 'register']);
+Route::group(['middleware' => 'auth:api'], function () {
+    Route::apiResource('/products', ProductController::class);
+});
 Route::group(['middleware' => 'auth:api'], function () {
     Route::apiResource('/products', ProductController::class);
 });
