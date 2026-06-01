@@ -23,3 +23,7 @@ Route::group(['middleware' => 'auth:api'], function () {
 Route::group(['middleware' => 'auth:api'], function () {
     Route::apiResource('/products', ProductController::class);
 });
+
+Route::middleware('auth:api')->post('/user/logout', [AuthController::class, 'logout']);
+
+Route::middleware('auth:admin')->post('/admin/logout', [AuthController::class, 'logout']);

@@ -91,4 +91,16 @@ class AuthController extends Controller
         'admin' => auth('admin')->user()
     ]);
 }
+
+
+public function logout()
+{
+    auth()->logout();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Successfully logged out.'
+    ]);
+}
+
 }
